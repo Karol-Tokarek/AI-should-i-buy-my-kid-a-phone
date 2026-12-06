@@ -1,4 +1,4 @@
-Autorzy:
+# Autorzy:
 - Karol Tokarek 163994  
 - Tomasz Baranowski 164015
 

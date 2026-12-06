@@ -1,0 +1,8 @@
+package com.sample.rules
+
+rule "Init"
+when
+
+then
+    System.out.println("Uruchomiono system");
+end

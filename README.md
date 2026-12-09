@@ -1,6 +1,6 @@
-Autorzy:
-# Karol Tokarek 163994  
-# Tomasz Baranowski 164015
+# Autorzy:
+- Karol Tokarek 163994  
+- Tomasz Baranowski 164015
 
 # Opis projektu:
 Projekt realizowany w ramach zajęć laboratoryjnych polegający na stworzeniu systemu eksperckiego wspomagającego rodziców w podjęciu decyzji dotyczącej zakupu telefonu komórkowego dla dziecka.

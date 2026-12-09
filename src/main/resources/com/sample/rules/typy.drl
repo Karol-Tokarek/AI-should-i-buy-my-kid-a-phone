@@ -1,29 +1,83 @@
-//created on: 6 gru 2026
-package typy
-
-//list any import classes here.
+package com.sample.rules;
 
 
-
-//declare any global variables here
-
-
-
-
-rule "Your First Rule"
-
-    when
-        //conditions
-    then
-        //actions
-
+declare WatpliwoscRodzica
+    odpowiedz : String
 end
 
-rule "Your Second Rule"
-    //include attributes such as "salience" here...
-    when
-        //conditions
-    then
-        //actions
-
+declare FinansowanieTelefonu
+    odpowiedz : String
 end
+
+declare MarudzenieDziecka
+    odpowiedz : String
+end
+
+declare KorzystanieZTelefonu
+    odpowiedz : String
+end
+
+declare UszkodzenieTelefonu
+    odpowiedz : String
+end
+
+declare LiczbaTelefonow
+    odpowiedz : String
+end
+
+declare DodatkoweWydatki
+    odpowiedz : String
+end
+
+declare PrzestrzeganieZasad
+    odpowiedz : String
+end
+
+declare GubienieTelefonu
+    odpowiedz : String
+end
+
+declare ZaskoczenieZgubieniem
+    odpowiedz : String
+end
+
+declare OdbieraniePolaczen
+    odpowiedz : String
+end
+
+declare WiedzaONekaniu
+    odpowiedz : String
+end
+
+declare PonownyZakup
+    odpowiedz : String
+end
+
+declare WymianaTelefonu
+    odpowiedz : String
+end
+
+declare RodzajDziecka
+    odpowiedz : String
+end
+
+declare DoswiadczaniePresji
+    odpowiedz : String
+end
+
+declare KorzyscRodzica
+    odpowiedz : String
+end
+
+declare ObietnicaSzczeniaka
+    odpowiedz : String
+end
+
+declare OchronaTelefonu
+    odpowiedz : String
+end
+
+declare OcenaZasadPoUmowie
+    odpowiedz : String
+end
+

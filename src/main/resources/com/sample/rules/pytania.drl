@@ -1,29 +1,326 @@
-//created on: 6 gru 2026
-package pytania
+package com.sample.rules;
 
-//list any import classes here.
-
+global com.sample.GUI gui;
 
 
-//declare any global variables here
-
-
-
-
-rule "Your First Rule"
-
-    when
-        //conditions
-    then
-        //actions
-
+rule "Pytanie - WatpliwoscRodzica"
+when
+    not WatpliwoscRodzica()
+then
+    String odp = gui.zapytaj(
+        "What is your main concern about buying your child a cell phone?",
+        new String[] {
+            "My child keeps asking for a phone",
+            "Too much time spent on the phone",
+            "The risk of the phone getting damaged",
+            "The cost of buying a phone"
+        }
+    );
+    insert(new WatpliwoscRodzica(odp));
 end
 
-rule "Your Second Rule"
-    //include attributes such as "salience" here...
-    when
-        //conditions
-    then
-        //actions
-
+rule "Pytanie - FinansowanieTelefonu"
+when
+    MarudzenieDziecka(odpowiedz == "She just won't stop. MAKE IT STOP.")
+    not FinansowanieTelefonu()
+then
+    String odp = gui.zapytaj(
+        "Are you bankrolling this entire enterprise, player?",
+        new String[] {
+            "They pay half, I pay half. JK, I pay for most of it.",
+            "Yes. Against all scientific odds, I am made of money.",
+            "No, my kid's take-home pay is higher than mine, so he's paying for all of it."
+        }
+    );
+    insert(new FinansowanieTelefonu(odp));
 end
+
+rule "Pytanie - MarudzenieDziecka"
+when
+    WatpliwoscRodzica(odpowiedz == "My child keeps asking for a phone")
+    not MarudzenieDziecka()
+then
+    String odp = gui.zapytaj(
+        "Are you about to snap under the crushing weight of constant whining?",
+        new String[] {
+            "Yes. This is all my kid talks about. I am slowly dying.",
+            "Actually, he never brought it up. I was just thinking...",
+            "She just won't stop. MAKE IT STOP."
+        }
+    );
+    insert(new MarudzenieDziecka(odp));
+end
+
+rule "Pytanie - KorzystanieZTelefonu"
+when
+    WatpliwoscRodzica(odpowiedz == "Too much time spent on the phone")
+    not KorzystanieZTelefonu()
+then
+    String odp = gui.zapytaj(
+        "Do you mind if your kid never looks up from her phone again?",
+        new String[] {
+            "Actually, I have strict rules about the amount of time she will spend on her phone.",
+            "One sec, I'm just finishing a game of Bejeweled."
+        }
+    );
+    insert(new KorzystanieZTelefonu(odp));
+end
+
+rule "Pytanie - UszkodzenieTelefonu"
+when
+    WatpliwoscRodzica(odpowiedz == "The risk of the phone getting damaged")
+    not UszkodzenieTelefonu()
+then
+    String odp = gui.zapytaj(
+        "How will you feel when your kid drops and smashes the phone on the first day he has it?",
+        new String[] {
+            "Now it looks like my phone. Neat!",
+            "Excuse me while I curl up in a ball and weep.",
+            "Fine. I am a husk of my former self. I feel nothing."
+        }
+    );
+    insert(new UszkodzenieTelefonu(odp));
+end
+
+rule "Pytanie - LiczbaTelefonow"
+when
+    WatpliwoscRodzica(odpowiedz == "The cost of buying a phone")
+    not LiczbaTelefonow()
+then
+    String odp = gui.zapytaj(
+        "Just the one phone?",
+        new String[] {
+            "Dude. This isn't The Wire. How many phones does she need?"
+        }
+    );
+    insert(new LiczbaTelefonow(odp));
+end
+
+rule "Pytanie - DodatkoweWydatki"
+when
+    FinansowanieTelefonu(odpowiedz == "They pay half, I pay half. JK, I pay for most of it." || odpowiedz == "Yes. Against all scientific odds, I am made of money.")
+    not DodatkoweWydatki()
+then
+    String odp = gui.zapytaj(
+        "Who will spend their hard-earned cash on apps, overages and other charges your kid makes \"by mistake\"?",
+        new String[] {
+            "She will. I mentioned it twice, so I think she gets it.",
+            "Whatever. I'm a human ATM."
+        }
+    );
+    insert(new DodatkoweWydatki(odp));
+end
+
+rule "Pytanie - PrzestrzeganieZasad"
+when
+    KorzystanieZTelefonu(odpowiedz == "Actually, I have strict rules about the amount of time she will spend on her phone.")
+    not PrzestrzeganieZasad()
+then
+    String odp = gui.zapytaj(
+        "HA HA good one. Do your kids always follow your rules?",
+        new String[] {
+            "HELL YEAH. They better.",
+            "Of course. They are my sweet angels <3."
+        }
+    );
+    insert(new PrzestrzeganieZasad(odp));
+end
+
+rule "Pytanie - GubienieTelefonu"
+when
+    (
+        KorzystanieZTelefonu(odpowiedz == "One sec, I'm just finishing a game of Bejeweled.")
+        or
+        OdbieraniePolaczen(odpowiedz == "No. It's like I'm invisible. Can you see me?")
+    )
+    not GubienieTelefonu()
+then
+    String odp = gui.zapytaj(
+        "Can you handle him losing his phone like, LITERALLY everywhere?",
+        new String[] {
+            "Hang on. I can't find my phone. Can you call it?",
+            "Nope. SHUT IT DOWN."
+        }
+    );
+    insert(new GubienieTelefonu(odp));
+end
+
+rule "Pytanie - ZaskoczenieZgubieniem"
+when
+    GubienieTelefonu(odpowiedz == "Hang on. I can't find my phone. Can you call it?" || odpowiedz == "Nope. SHUT IT DOWN.")
+    not ZaskoczenieZgubieniem()
+then
+    String odp = gui.zapytaj(
+        "Are you seriously shocked that he lost his phone?",
+        new String[] {
+            "I guess not. Just leave me alone and let me drink.",
+            "This is my first day with my kid. We're still getting to know each other."
+        }
+    );
+    insert(new ZaskoczenieZgubieniem(odp));
+end
+
+rule "Pytanie - OdbieraniePolaczen"
+when
+    PrzestrzeganieZasad(odpowiedz == "HELL YEAH. They better.")
+    not OdbieraniePolaczen()
+then
+    String odp = gui.zapytaj(
+        "Do you think she will answer your urgent calls and texts right away/quickly/ever?",
+        new String[] {
+            "No. It's like I'm invisible. Can you see me?",
+            "I found this cell phone agreement online. She signed it, so I think we're good."
+        }
+    );
+    insert(new OdbieraniePolaczen(odp));
+end
+
+rule "Pytanie - WiedzaONekaniu"
+when
+    MarudzenieDziecka(odpowiedz == "Yes. This is all my kid talks about. I am slowly dying.")
+    not WiedzaONekaniu()
+then
+    String odp = gui.zapytaj(
+        "Do you and your kid know about bullying?",
+        new String[] {
+            "Um, yeah. Doi."
+        }
+    );
+    insert(new WiedzaONekaniu(odp));
+end
+
+rule "Pytanie - PonownyZakup"
+when
+    (
+        UszkodzenieTelefonu(odpowiedz == "Now it looks like my phone. Neat!" || odpowiedz == "Excuse me while I curl up in a ball and weep." || odpowiedz == "Fine. I am a husk of my former self. I feel nothing.")
+        or
+        ZaskoczenieZgubieniem(odpowiedz == "I guess not. Just leave me alone and let me drink." || odpowiedz == "This is my first day with my kid. We're still getting to know each other.")
+    )
+    not PonownyZakup()
+then
+    String odp = gui.zapytaj(
+        "Will you pony up and get him another phone?",
+        new String[] {
+            "Yes, but he will work it off with hard manual labour around the house until the end of days.",
+            "What? NO. Get a job, you mooch.",
+            "Whatever. I'm a human ATM."
+        }
+    );
+    insert(new PonownyZakup(odp));
+end
+
+rule "Pytanie - WymianaTelefonu"
+when
+    LiczbaTelefonow(odpowiedz == "Dude. This isn't The Wire. How many phones does she need?")
+    not WymianaTelefonu()
+then
+    String odp = gui.zapytaj(
+        "Mmm-hmm. What will you do next year when she wants a new phone?",
+        new String[] {
+            "I will tell the story of how we used to use land lines. And make her clean out the garage.",
+            "Whatever. I'm a human ATM."
+        }
+    );
+    insert(new WymianaTelefonu(odp));
+end
+
+rule "Pytanie - RodzajDziecka"
+when
+    (
+        DodatkoweWydatki(odpowiedz == "She will. I mentioned it twice, so I think she gets it.")
+        or
+        PrzestrzeganieZasad(odpowiedz == "Of course. They are my sweet angels <3.")
+        or
+        OcenaZasadPoUmowie(odpowiedz == "Of course. They are my sweet angels <3.")
+    )
+    not RodzajDziecka()
+then
+    String odp = gui.zapytaj(
+        "Do you have a HUMAN child?",
+        new String[] {
+            "Kinda? I have a robot I built in my basement. I named him Kevin."
+        }
+    );
+    insert(new RodzajDziecka(odp));
+end
+
+rule "Pytanie - DoswiadczaniePresji"
+when
+    WiedzaONekaniu(odpowiedz == "Um, yeah. Doi.")
+    not DoswiadczaniePresji()
+then
+    String odp = gui.zapytaj(
+        "Are you being bullied right now?",
+        new String[] {
+            "Yes. Hold me.",
+            "No more than usual."
+        }
+    );
+    insert(new DoswiadczaniePresji(odp));
+end
+
+rule "Pytanie - KorzyscRodzica"
+when
+    (
+        WymianaTelefonu(odpowiedz == "I will tell the story of how we used to use land lines. And make her clean out the garage.")
+        or
+        DoswiadczaniePresji(odpowiedz == "No more than usual.")
+        or
+        ObietnicaSzczeniaka(odpowiedz == "No. I mean, maybe? IDK, I'm so tired.")
+    )
+    not KorzyscRodzica()
+then
+    String odp = gui.zapytaj(
+        "If you say yes, can you use this as leverage to get something you want?",
+        new String[] {
+            "Sweet. I can get a hot tub in the backyard!"
+        }
+    );
+    insert(new KorzyscRodzica(odp));
+end
+
+rule "Pytanie - ObietnicaSzczeniaka"
+when
+    DoswiadczaniePresji(odpowiedz == "Yes. Hold me.")
+    not ObietnicaSzczeniaka()
+then
+    String odp = gui.zapytaj(
+        "Have you also promised her a puppy?",
+        new String[] {
+            "No. I mean, maybe? IDK, I'm so tired.",
+            "Yes. Finally, I shall be crowned as the greatest parent ever. Bow to me!"
+        }
+    );
+    insert(new ObietnicaSzczeniaka(odp));
+end
+
+rule "Pytanie - OchronaTelefonu"
+when
+    PonownyZakup(odpowiedz == "Yes, but he will work it off with hard manual labour around the house until the end of days.")
+    not OchronaTelefonu()
+then
+    String odp = gui.zapytaj(
+        "Are you going to shell out extra money for Apple Care, extra insurance or an unbreakable case?",
+        new String[] {
+            "Is there an unbreakable case I can shove my kid into?",
+            "Whatever. I'm a human ATM."
+        }
+    );
+    insert(new OchronaTelefonu(odp));
+end
+
+rule "Pytanie - OcenaZasadPoUmowie"
+when
+    OdbieraniePolaczen(odpowiedz == "I found this cell phone agreement online. She signed it, so I think we're good.")
+    not OcenaZasadPoUmowie()
+then
+    String odp = gui.zapytaj(
+        "Given the signed cell phone agreement, do your kids always follow your rules?",
+        new String[] {
+            "HELL YEAH. They better.",
+            "Of course. They are my sweet angels <3."
+        }
+    );
+    insert(new OcenaZasadPoUmowie(odp));
+end
+

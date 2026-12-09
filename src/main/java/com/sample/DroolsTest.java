@@ -7,16 +7,16 @@ import org.kie.api.runtime.KieSession;
 public class DroolsTest {
 
     public static void main(String[] args) {
+
+        KieServices ks = KieServices.Factory.get();
+        KieContainer kContainer = ks.getKieClasspathContainer();
+        KieSession kSession = kContainer.newKieSession("ksession-rules");
+
         try {
-            KieServices ks = KieServices.Factory.get();
-            KieContainer kContainer = ks.getKieClasspathContainer();
-            KieSession kSession = kContainer.newKieSession("ksession-rules");
-
+            kSession.setGlobal("gui", new GUI());
             kSession.fireAllRules();
-
+        } finally {
             kSession.dispose();
-        } catch (Throwable t) {
-            t.printStackTrace();
         }
     }
 }

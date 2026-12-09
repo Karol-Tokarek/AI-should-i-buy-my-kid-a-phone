@@ -1,29 +1,71 @@
-//created on: 6 gru 2026
-package konkluzje
+package com.sample.rules;
 
-//list any import classes here.
-
+global com.sample.GUI gui;
 
 
-//declare any global variables here
-
-
-
-
-rule "Your First Rule"
-
-    when
-        //conditions
-    then
-        //actions
-
+rule "Nie kupuj telefonu"
+when
+    (
+        MarudzenieDziecka(odpowiedz == "Actually, he never brought it up. I was just thinking...")
+        or
+        PonownyZakup(odpowiedz == "What? NO. Get a job, you mooch.")
+        or
+        OchronaTelefonu(odpowiedz == "Is there an unbreakable case I can shove my kid into?")
+    )
+then
+    gui.wyswietl(
+        "DON'T GET A PHONE.\n" +
+        "Why not spend that money on a Disney cruise? That should buy you at least a year."
+    );
+    drools.halt();
 end
 
-rule "Your Second Rule"
-    //include attributes such as "salience" here...
-    when
-        //conditions
-    then
-        //actions
-
+rule "Kup telefon"
+when
+    (
+        DodatkoweWydatki(odpowiedz == "Whatever. I'm a human ATM.")
+        or
+        PonownyZakup(odpowiedz == "Whatever. I'm a human ATM.")
+        or
+        WymianaTelefonu(odpowiedz == "Whatever. I'm a human ATM.")
+        or
+        KorzyscRodzica(odpowiedz == "Sweet. I can get a hot tub in the backyard!")
+        or
+        OchronaTelefonu(odpowiedz == "Whatever. I'm a human ATM.")
+    )
+then
+    gui.wyswietl(
+        "GET THE PHONE AND DON'T LOOK BACK!\n" +
+        "You're aware of all of the frustrations, tears and money you'll go through, but it's still worth it. It's like having kids, except phones are way cooler."
+    );
+    drools.halt();
 end
+
+rule "Kup telefon bez watpliwosci"
+when
+    (
+        FinansowanieTelefonu(odpowiedz == "No, my kid's take-home pay is higher than mine, so he's paying for all of it.")
+        or
+        ObietnicaSzczeniaka(odpowiedz == "Yes. Finally, I shall be crowned as the greatest parent ever. Bow to me!")
+        or
+        OcenaZasadPoUmowie(odpowiedz == "HELL YEAH. They better.")
+    )
+then
+    gui.wyswietl(
+        "WHY ARE YOU EVEN ASKING?\n" +
+        "Get a phone, live your life and savour this beautiful time together."
+    );
+    drools.halt();
+end
+
+rule "Kup telefon Kevinowi"
+when
+    RodzajDziecka(odpowiedz == "Kinda? I have a robot I built in my basement. I named him Kevin.")
+then
+    gui.wyswietl(
+        "BUY KEVIN A PHONE!\n" +
+        "And congrats on creating your own A.I. Can you build me a Kevin too?"
+    );
+    drools.halt();
+end
+

@@ -1,9 +1,11 @@
 package com.sample;
 
+import java.awt.Dimension;
 import java.awt.Component;
 import java.util.concurrent.CancellationException;
 import javax.swing.*;
-
+import java.awt.Toolkit;
+import javax.swing.*;
 public class GUI {
 
     public String zapytaj(String pytanie, String[] odpowiedzi) {
@@ -16,20 +18,42 @@ public class GUI {
 
         ButtonGroup grupa = new ButtonGroup();
 
+        int szerokosc = Math.min(900,
+                Toolkit.getDefaultToolkit().getScreenSize().width - 150);
+
         for (String odpowiedz : odpowiedzi) {
             String napis = odpowiedz.replace("&", "&amp;")
-                    .replace("<", "&lt;").replace(">", "&gt;");
+                    .replace("<", "&lt;")
+                    .replace(">", "&gt;");
 
             JRadioButton przycisk = new JRadioButton(
-                    "<html><body style='width: 410px'>" 
-                    + napis + "</body></html>");
+                    "<html><div style='width: " + (szerokosc - 80) + "px;'>"
+                    + napis + "</div></html>");
 
             przycisk.setActionCommand(odpowiedz);
             przycisk.setAlignmentX(Component.LEFT_ALIGNMENT);
+
             grupa.add(przycisk);
             panel.add(przycisk);
+
+            panel.add(Box.createVerticalStrut(8));
         }
 
+        JScrollPane scroll = new JScrollPane(panel);
+
+        scroll.setBorder(null);
+
+        scroll.setVerticalScrollBarPolicy(
+                JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+
+        scroll.setHorizontalScrollBarPolicy(
+                JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+
+        scroll.setPreferredSize(new Dimension(
+                szerokosc,
+                Math.min(panel.getPreferredSize().height + 20,
+                        Toolkit.getDefaultToolkit().getScreenSize().height - 250)
+        ));
         while (true) {
             int wybor = JOptionPane.showConfirmDialog(null, panel,
                     "Expert system", JOptionPane.OK_CANCEL_OPTION,
@@ -49,10 +73,21 @@ public class GUI {
     }
 
     public void wyswietl(String tekst) {
-        JOptionPane.showMessageDialog(null, poleTekstowe(tekst),
-                "Final recommendation", JOptionPane.INFORMATION_MESSAGE);
-    }
 
+        JOptionPane pane = new JOptionPane(
+                poleTekstowe(tekst),
+                JOptionPane.INFORMATION_MESSAGE
+        );
+
+        pane.setBorder(BorderFactory.createCompoundBorder(
+                pane.getBorder(),
+                BorderFactory.createEmptyBorder(0, 0, 80, 0)
+        ));
+
+        JDialog dialog = pane.createDialog(null, "Final recommendation");
+        dialog.setVisible(true);
+        dialog.dispose();
+    }
     private JTextArea poleTekstowe(String tekst) {
         JTextArea pole = new JTextArea(tekst);
         pole.setColumns(40);

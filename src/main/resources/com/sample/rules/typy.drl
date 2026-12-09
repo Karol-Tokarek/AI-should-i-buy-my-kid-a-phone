@@ -1,5 +1,6 @@
 package com.sample.rules;
 
+// Domain facts. Each stores the original symbolic answer.
 
 declare WatpliwoscRodzica
     odpowiedz : String
@@ -74,10 +75,6 @@ declare ObietnicaSzczeniaka
 end
 
 declare OchronaTelefonu
-    odpowiedz : String
-end
-
-declare OcenaZasadPoUmowie
     odpowiedz : String
 end
 

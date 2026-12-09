@@ -2,6 +2,8 @@ package com.sample.rules;
 
 global com.sample.GUI gui;
 
+// Question rules. The identifiers in comments refer only to the source diagram.
+
 
 rule "Pytanie - WatpliwoscRodzica"
 when
@@ -98,6 +100,7 @@ end
 
 rule "Pytanie - DodatkoweWydatki"
 when
+    MarudzenieDziecka(odpowiedz == "She just won't stop. MAKE IT STOP.")
     FinansowanieTelefonu(odpowiedz == "They pay half, I pay half. JK, I pay for most of it." || odpowiedz == "Yes. Against all scientific odds, I am made of money.")
     not DodatkoweWydatki()
 then
@@ -145,6 +148,7 @@ then
     insert(new GubienieTelefonu(odp));
 end
 
+
 rule "Pytanie - ZaskoczenieZgubieniem"
 when
     GubienieTelefonu(odpowiedz == "Hang on. I can't find my phone. Can you call it?" || odpowiedz == "Nope. SHUT IT DOWN.")
@@ -162,6 +166,7 @@ end
 
 rule "Pytanie - OdbieraniePolaczen"
 when
+    KorzystanieZTelefonu(odpowiedz == "Actually, I have strict rules about the amount of time she will spend on her phone.")
     PrzestrzeganieZasad(odpowiedz == "HELL YEAH. They better.")
     not OdbieraniePolaczen()
 then
@@ -230,8 +235,6 @@ when
         DodatkoweWydatki(odpowiedz == "She will. I mentioned it twice, so I think she gets it.")
         or
         PrzestrzeganieZasad(odpowiedz == "Of course. They are my sweet angels <3.")
-        or
-        OcenaZasadPoUmowie(odpowiedz == "Of course. They are my sweet angels <3.")
     )
     not RodzajDziecka()
 then
@@ -246,6 +249,7 @@ end
 
 rule "Pytanie - DoswiadczaniePresji"
 when
+    MarudzenieDziecka(odpowiedz == "Yes. This is all my kid talks about. I am slowly dying.")
     WiedzaONekaniu(odpowiedz == "Um, yeah. Doi.")
     not DoswiadczaniePresji()
 then
@@ -281,6 +285,7 @@ end
 
 rule "Pytanie - ObietnicaSzczeniaka"
 when
+    WiedzaONekaniu(odpowiedz == "Um, yeah. Doi.")
     DoswiadczaniePresji(odpowiedz == "Yes. Hold me.")
     not ObietnicaSzczeniaka()
 then
@@ -309,18 +314,12 @@ then
     insert(new OchronaTelefonu(odp));
 end
 
-rule "Pytanie - OcenaZasadPoUmowie"
+//dod
+rule "Ponowna ocena przestrzegania zasad"
 when
-    OdbieraniePolaczen(odpowiedz == "I found this cell phone agreement online. She signed it, so I think we're good.")
-    not OcenaZasadPoUmowie()
+    $zasady : PrzestrzeganieZasad(odpowiedz == "HELL YEAH. They better.")
+    $polaczenia : OdbieraniePolaczen(odpowiedz == "I found this cell phone agreement online. She signed it, so I think we're good.")
 then
-    String odp = gui.zapytaj(
-        "Given the signed cell phone agreement, do your kids always follow your rules?",
-        new String[] {
-            "HELL YEAH. They better.",
-            "Of course. They are my sweet angels <3."
-        }
-    );
-    insert(new OcenaZasadPoUmowie(odp));
+    delete($zasady);
+    delete($polaczenia);
 end
-

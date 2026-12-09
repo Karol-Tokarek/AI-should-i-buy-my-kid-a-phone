@@ -20,6 +20,7 @@ then
     drools.halt();
 end
 
+
 rule "Kup telefon"
 when
     (
@@ -41,14 +42,13 @@ then
     drools.halt();
 end
 
+
 rule "Kup telefon bez watpliwosci"
 when
     (
         FinansowanieTelefonu(odpowiedz == "No, my kid's take-home pay is higher than mine, so he's paying for all of it.")
         or
         ObietnicaSzczeniaka(odpowiedz == "Yes. Finally, I shall be crowned as the greatest parent ever. Bow to me!")
-        or
-        OcenaZasadPoUmowie(odpowiedz == "HELL YEAH. They better.")
     )
 then
     gui.wyswietl(
@@ -57,6 +57,7 @@ then
     );
     drools.halt();
 end
+
 
 rule "Kup telefon Kevinowi"
 when

@@ -15,6 +15,7 @@ public class GUI {
         JTextArea tekst = poleTekstowe(pytanie);
         tekst.setAlignmentX(Component.LEFT_ALIGNMENT);
         panel.add(tekst);
+        panel.add(Box.createVerticalStrut(15));
 
         ButtonGroup grupa = new ButtonGroup();
 
@@ -74,19 +75,27 @@ public class GUI {
 
     public void wyswietl(String tekst) {
 
-        JOptionPane pane = new JOptionPane(
-                poleTekstowe(tekst),
-                JOptionPane.INFORMATION_MESSAGE
-        );
+        JTextArea pole = new JTextArea(tekst);
 
-        pane.setBorder(BorderFactory.createCompoundBorder(
-                pane.getBorder(),
-                BorderFactory.createEmptyBorder(0, 0, 80, 0)
+        pole.setEditable(false);
+        pole.setOpaque(false);
+        pole.setLineWrap(true);
+        pole.setWrapStyleWord(true);
+        pole.setFont(UIManager.getFont("Label.font"));
+
+        int szerokosc = 500;
+        pole.setSize(szerokosc, Short.MAX_VALUE);
+        pole.setPreferredSize(new Dimension(
+                szerokosc,
+                pole.getPreferredSize().height
         ));
 
-        JDialog dialog = pane.createDialog(null, "Final recommendation");
-        dialog.setVisible(true);
-        dialog.dispose();
+        JOptionPane.showMessageDialog(
+                null,
+                pole,
+                "Final recommendation",
+                JOptionPane.INFORMATION_MESSAGE
+        );
     }
     private JTextArea poleTekstowe(String tekst) {
         JTextArea pole = new JTextArea(tekst);
